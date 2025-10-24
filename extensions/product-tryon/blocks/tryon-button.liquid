@@ -1,0 +1,73 @@
+{% schema %}
+{
+  "name": "Virtual Try-On Button",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Virtual Try-On"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="virtual-tryon-widget" data-product-id="{{ product.id }}">
+  <button
+    class="virtual-tryon-button"
+    style="background-color: {{ block.settings.button_color }}; color: {{ block.settings.button_text_color }};"
+    onclick="openVirtualTryOn({{ product.id }}, '{{ product.featured_image | img_url: 'master' }}')"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+      <line x1="12" y1="22.08" x2="12" y2="12"></line>
+    </svg>
+    {{ block.settings.button_text }}
+  </button>
+</div>
+
+{{ 'virtual-tryon.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'virtual-tryon.js' | asset_url }}" defer></script>
+
+<style>
+  .virtual-tryon-widget {
+    margin: 20px 0;
+  }
+
+  .virtual-tryon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .virtual-tryon-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .virtual-tryon-button:active {
+    transform: translateY(0);
+  }
+</style>

@@ -1,0 +1,54 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Shop {
+  id              String   @id @default(cuid())
+  shopDomain      String   @unique
+  accessToken     String
+  subscription    Subscription?
+  usage           Usage[]
+  settings        Settings?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Subscription {
+  id              String   @id @default(cuid())
+  shop            Shop     @relation(fields: [shopId], references: [id])
+  shopId          String   @unique
+  tier            String   // STARTER, GROWTH, PREMIUM, ENTERPRISE
+  status          String   // ACTIVE, CANCELLED, EXPIRED
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime
+  tryOnsUsed      Int      @default(0)
+  tryOnsIncluded  Int
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Usage {
+  id          String   @id @default(cuid())
+  shop        Shop     @relation(fields: [shopId], references: [id])
+  shopId      String
+  productId   String
+  timestamp   DateTime @default(now())
+
+  @@index([shopId, timestamp])
+}
+
+model Settings {
+  id              String   @id @default(cuid())
+  shop            Shop     @relation(fields: [shopId], references: [id])
+  shopId          String   @unique
+  buttonColor     String   @default("#000000")
+  buttonText      String   @default("Virtual Try-On")
+  enabledProducts String[] // Array of product IDs
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
